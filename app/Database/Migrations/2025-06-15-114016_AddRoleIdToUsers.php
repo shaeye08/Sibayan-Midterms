@@ -30,7 +30,7 @@ class AddRoleIdToUsers extends Migration
                     'unsigned'   => true,
                     'null'       => true,
                     'default'    => null,
-                    'after'      => 'email',
+                    'after'      => 'password',
                 ],
             ]);
         }

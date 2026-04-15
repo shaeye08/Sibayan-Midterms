@@ -28,14 +28,14 @@ class AuthController extends BaseController
 
         if (! $this->validate($rules)) {
             return redirect()->back()->withInput()
-                             ->with('errors', $this->validator->getErrors());
+                            ->with('errors', $this->validator->getErrors());
         }
 
         $found = $userModel->findByEmailWithRole($this->request->getPost('email'));
 
         if (! $found || ! password_verify($this->request->getPost('password'), $found['password'])) {
             return redirect()->back()->withInput()
-                             ->with('error', 'Invalid email or password.');
+                            ->with('error', 'Invalid email or password.');
         }
 
         // ── Store role in session so filters can read it ──────

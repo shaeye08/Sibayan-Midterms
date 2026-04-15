@@ -111,13 +111,18 @@ class UserManagement extends Migration
                 'unsigned'       => true,
                 'auto_increment' => true,
             ],
-            'fullname'       => [
+            'name'       => [
                 'type'       => 'VARCHAR',
                 'constraint' => '255',
             ],
             'username' => [
                 'type' => 'VARCHAR',
                 'constraint' => '255',
+            ],
+            'email' => [
+                'type'       => 'VARCHAR',
+                'constraint' => '255',
+                'unique'     => true,
             ],
             'password' => [
                 'type' => 'VARCHAR',
@@ -129,10 +134,12 @@ class UserManagement extends Migration
                 'unsigned'       => true,
             ],
             'created_at' => [
-                'type'           => 'datetime'
+                'type'           => 'datetime',
+                'null'           => true,
             ],
             'updated_at' => [
-                'type'           => 'datetime'
+                'type'           => 'datetime',
+                'null'           => true,
             ],
         ]);
         $this->forge->addKey('id', true);
